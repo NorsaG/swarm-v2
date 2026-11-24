@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw -B -q test-compile)",
+      "Bash(./mvnw -B -q checkstyle:check*)",
+      "Bash(./mvnw -B -q test *)",
+      "Bash(./mvnw -B verify*)",
+      "Bash(./mvnw -B org.owasp:dependency-check-maven:check*)",
+      "Bash(./mvnw -B -q package -DskipTests*)",
+      "Bash(./mvnw -B -q -pl * spring-boot:run*)",
+      "Bash(docker compose -f compose.e2e.yml *)",
+      "Bash(docker compose -p e2e-* *)",
+      "Bash(curl -s* http://localhost:*)"
+    ]
+  }
+}

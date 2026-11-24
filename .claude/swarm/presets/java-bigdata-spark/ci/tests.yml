@@ -1,0 +1,29 @@
+# НАВИГАЦИЯ
+# Что это: CI-шаблон пресета java-bigdata-spark — гейты STACK.md §7 на каждый PR.
+# Куда: .github/workflows/tests.yml (по желанию, /swarm-init шаг 5).
+
+name: Tests
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+      - name: "Gate 1: build"
+        run: ./gradlew compileJava compileTestJava
+      - name: "Gate 2: tests & checks"
+        run: ./gradlew check
+      - name: "Gate 3: packaging"
+        run: ./gradlew assemble

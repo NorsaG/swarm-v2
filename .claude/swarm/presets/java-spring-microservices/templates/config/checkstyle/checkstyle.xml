@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+НАВИГАЦИЯ
+Что это: Checkstyle-конфиг пресета java-spring-microservices (enterprise, 4 пробела, 120 символов).
+Куда: config/checkstyle/checkstyle.xml. Нарушение любого правила валит гейт #2 (STACK.md §7).
+Подавление: только @SuppressWarnings("checkstyle:<check>") с комментарием-обоснованием.
+-->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="warning"/>
+  <property name="fileExtensions" value="java"/>
+
+  <module name="SuppressWarningsFilter"/>
+  <module name="NewlineAtEndOfFile"/>
+  <module name="FileTabCharacter"/>
+  <module name="FileLength"><property name="max" value="500"/></module>
+  <module name="LineLength">
+    <property name="max" value="120"/>
+    <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://"/>
+  </module>
+
+  <module name="TreeWalker">
+    <module name="SuppressWarningsHolder"/>
+
+    <!-- Imports -->
+    <module name="AvoidStarImport"/>
+    <module name="RedundantImport"/>
+    <module name="UnusedImports"/>
+    <module name="IllegalImport"/>
+    <module name="CustomImportOrder">
+      <property name="customImportOrderRules" value="STATIC###THIRD_PARTY_PACKAGE"/>
+      <property name="sortImportsInGroupAlphabetically" value="true"/>
+      <property name="separateLineBetweenGroups" value="true"/>
+    </module>
+
+    <!-- Naming -->
+    <module name="PackageName"><property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/></module>
+    <module name="TypeName"/>
+    <module name="MethodName"/>
+    <module name="MemberName"/>
+    <module name="ParameterName"/>
+    <module name="LocalVariableName"/>
+    <module name="ConstantName"/>
+    <module name="StaticVariableName"/>
+    <module name="RecordComponentName"/>
+    <module name="AbbreviationAsWordInName">
+      <property name="allowedAbbreviationLength" value="3"/>
+    </module>
+
+    <!-- Size & complexity -->
+    <module name="MethodLength"><property name="max" value="40"/></module>
+    <module name="ParameterNumber"><property name="max" value="5"/><property name="ignoreOverriddenMethods" value="true"/></module>
+    <module name="CyclomaticComplexity"><property name="max" value="10"/></module>
+    <module name="NPathComplexity"><property name="max" value="200"/></module>
+    <module name="BooleanExpressionComplexity"/>
+    <module name="NestedIfDepth"><property name="max" value="2"/></module>
+    <module name="NestedTryDepth"/>
+    <module name="ReturnCount"><property name="max" value="3"/></module>
+
+    <!-- Blocks & whitespace -->
+    <module name="NeedBraces"/>
+    <module name="LeftCurly"/>
+    <module name="RightCurly"/>
+    <module name="EmptyBlock"><property name="option" value="TEXT"/></module>
+    <module name="EmptyCatchBlock"/>
+    <module name="WhitespaceAround"/>
+    <module name="WhitespaceAfter"/>
+    <module name="NoWhitespaceBefore"/>
+    <module name="Indentation">
+      <property name="basicOffset" value="4"/>
+      <property name="caseIndent" value="4"/>
+      <property name="lineWrappingIndentation" value="8"/>
+    </module>
+    <module name="OneStatementPerLine"/>
+    <module name="MultipleVariableDeclarations"/>
+    <module name="ArrayTypeStyle"/>
+    <module name="UpperEll"/>
+    <module name="ModifierOrder"/>
+    <module name="RedundantModifier"/>
+
+    <!-- Coding -->
+    <module name="EqualsHashCode"/>
+    <module name="SimplifyBooleanExpression"/>
+    <module name="SimplifyBooleanReturn"/>
+    <module name="StringLiteralEquality"/>
+    <module name="MissingSwitchDefault"/>
+    <module name="FallThrough"/>
+    <module name="InnerAssignment"/>
+    <module name="MagicNumber">
+      <property name="ignoreHashCodeMethod" value="true"/>
+      <property name="ignoreAnnotation" value="true"/>
+      <property name="ignoreFieldDeclaration" value="true"/>
+    </module>
+    <module name="IllegalCatch"/>
+    <module name="IllegalThrows"/>
+    <module name="DeclarationOrder"/>
+    <module name="OverloadMethodsDeclarationOrder"/>
+    <module name="UnnecessaryParentheses"/>
+    <module name="HiddenField">
+      <property name="ignoreConstructorParameter" value="true"/>
+      <property name="ignoreSetter" value="true"/>
+      <property name="ignoreFormat" value="^builder$"/>
+    </module>
+    <module name="FinalClass"/>
+    <module name="HideUtilityClassConstructor"/>
+    <module name="VisibilityModifier">
+      <property name="protectedAllowed" value="false"/>
+    </module>
+    <module name="TodoComment"><property name="format" value="(TODO|FIXME)(?!\([A-Z]+-\d+\))"/></module>
+
+    <!-- Javadoc: required on public API types only (ports, events, DTOs) -->
+    <module name="MissingJavadocType">
+      <property name="scope" value="public"/>
+      <property name="skipAnnotations" value="Generated, Configuration, SpringBootApplication"/>
+    </module>
+  </module>
+</module>

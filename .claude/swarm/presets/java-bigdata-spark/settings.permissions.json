@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew compileJava compileTestJava*)",
+      "Bash(./gradlew check*)",
+      "Bash(./gradlew test*)",
+      "Bash(./gradlew assemble*)",
+      "Bash(./gradlew :services:*:bootRun*)",
+      "Bash(spark-submit --master local*)",
+      "Bash(docker compose -f compose.e2e.yml *)",
+      "Bash(docker compose -p e2e-* *)",
+      "Bash(curl -s* http://localhost:*)"
+    ]
+  }
+}

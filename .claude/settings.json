@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git -C * status)",
+      "Bash(git -C * diff*)",
+      "Bash(git -C * add -A)",
+      "Bash(git -C * commit -m *)",
+      "Bash(git worktree add .worktrees/*)",
+      "Bash(git worktree list)",
+      "Bash(git worktree remove .worktrees/*)",
+      "Bash(git branch*)",
+      "Bash(git switch swarm/*)",
+      "Bash(git merge --no-ff swarm/*)",
+      "Bash(git merge --abort)",
+      "Bash(git add docs/swarm/*)",
+      "Bash(git add CLAUDE.md .claude docs .gitignore)",
+      "Bash(git commit -m *)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase*)",
+      "Read(.env*)",
+      "Read(**/*secret*)"
+    ]
+  }
+}

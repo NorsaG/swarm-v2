@@ -1,0 +1,47 @@
+package com.company.service;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.Architectures.onionArchitecture;
+
+import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.library.GeneralCodingRules;
+
+/**
+ * НАВИГАЦИЯ: архитектурный гейт #3 пресета java-spring-microservices (STACK.md §3, §7).
+ * Куда: src/test/java/<base-package-path>/<service>/HexagonalArchitectureTest.java; заменить пакет.
+ * Для рефакторинга оборачивать правила в FreezingArchRule.freeze(...) в отдельном *ArchitectureBaselineTest (STACK.md §11).
+ */
+@AnalyzeClasses(packages = "com.company.service", importOptions = ImportOption.DoNotIncludeTests.class)
+class HexagonalArchitectureTest {
+
+    @ArchTest
+    static final ArchRule HEXAGONAL_LAYERS = onionArchitecture()
+            .domainModels("..domain.model..")
+            .domainServices("..domain.service..")
+            .applicationServices("..application..")
+            .adapter("web", "..adapter.in.web..")
+            .adapter("messaging-in", "..adapter.in.messaging..")
+            .adapter("persistence", "..adapter.out.persistence..")
+            .adapter("couchbase", "..adapter.out.couchbase..")
+            .adapter("messaging-out", "..adapter.out.messaging..")
+            .adapter("client", "..adapter.out.client..");
+
+    @ArchTest
+    static final ArchRule DOMAIN_IS_FRAMEWORK_FREE = noClasses()
+            .that().resideInAPackage("..domain..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                    "org.springframework..", "reactor..", "com.solace..", "com.solacesystems..",
+                    "com.couchbase..", "org.mariadb..", "io.r2dbc..", "jakarta.persistence..");
+
+    @ArchTest
+    static final ArchRule NO_FIELD_INJECTION = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+
+    @ArchTest
+    static final ArchRule NO_STD_STREAMS = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+
+    @ArchTest
+    static final ArchRule NO_JAVA_UTIL_LOGGING = GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
+}

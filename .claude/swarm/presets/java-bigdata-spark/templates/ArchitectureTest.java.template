@@ -1,0 +1,44 @@
+package com.company.data;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+/**
+ * НАВИГАЦИЯ: архитектурные правила пресета java-bigdata-spark (STACK.md §3), выполняются в гейте #2 (./gradlew check).
+ * Пакеты: <base>.jobs.<job>, <base>.services.<service>, <base>.libs.<lib>; заменить base-пакет.
+ * Для рефакторинга: те же правила в FreezingArchRule.freeze(...) в *ArchitectureBaselineTest (STACK.md §11).
+ */
+@AnalyzeClasses(packages = "com.company.data", importOptions = ImportOption.DoNotIncludeTests.class)
+class ArchitectureTest {
+
+    @ArchTest
+    static final ArchRule JOBS_DO_NOT_USE_SPRING = noClasses()
+            .that().resideInAPackage("..jobs..")
+            .should().dependOnClassesThat().resideInAPackage("org.springframework..");
+
+    @ArchTest
+    static final ArchRule JOBS_DO_NOT_DEPEND_ON_SERVICES = noClasses()
+            .that().resideInAPackage("..jobs..")
+            .should().dependOnClassesThat().resideInAPackage("..services..");
+
+    @ArchTest
+    static final ArchRule SERVICES_DO_NOT_DEPEND_ON_JOBS = noClasses()
+            .that().resideInAPackage("..services..")
+            .should().dependOnClassesThat().resideInAPackage("..jobs..");
+
+    @ArchTest
+    static final ArchRule LIBS_ARE_PLAIN_JAVA = noClasses()
+            .that().resideInAPackage("..libs..")
+            .should().dependOnClassesThat().resideInAnyPackage("org.springframework..", "org.apache.spark..");
+
+    /** Transformations are pure: no reading/writing inside *Transform / transformation classes. */
+    @ArchTest
+    static final ArchRule TRANSFORMATIONS_DO_NO_IO = noClasses()
+            .that().haveSimpleNameEndingWith("Transformation")
+            .should().dependOnClassesThat().haveFullyQualifiedName("org.apache.spark.sql.DataFrameReader")
+            .orShould().dependOnClassesThat().haveFullyQualifiedName("org.apache.spark.sql.DataFrameWriter");
+}

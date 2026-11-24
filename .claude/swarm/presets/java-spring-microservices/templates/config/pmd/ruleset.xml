@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+НАВИГАЦИЯ
+Что это: PMD-ruleset пресета java-spring-microservices: встроенный quickstart + дополнительные enterprise-правила.
+Куда: config/pmd/ruleset.xml. Нарушение валит гейт #2 (STACK.md §7). Подавление: // NOPMD - <обоснование>.
+-->
+<ruleset name="enterprise"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Enterprise ruleset: PMD quickstart + design, error-prone and security additions.</description>
+
+  <rule ref="rulesets/java/quickstart.xml"/>
+
+  <!-- Design -->
+  <rule ref="category/java/design.xml/CognitiveComplexity"/>
+  <rule ref="category/java/design.xml/GodClass"/>
+  <rule ref="category/java/design.xml/TooManyMethods"/>
+  <rule ref="category/java/design.xml/ExcessiveParameterList"/>
+  <rule ref="category/java/design.xml/CouplingBetweenObjects"/>
+  <rule ref="category/java/design.xml/AvoidThrowingRawExceptionTypes"/>
+  <rule ref="category/java/design.xml/SignatureDeclareThrowsException"/>
+
+  <!-- Error prone -->
+  <rule ref="category/java/errorprone.xml/AvoidCatchingThrowable"/>
+  <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>
+  <rule ref="category/java/errorprone.xml/AvoidLiteralsInIfCondition"/>
+  <rule ref="category/java/errorprone.xml/ReturnEmptyCollectionRatherThanNull"/>
+  <rule ref="category/java/errorprone.xml/CloseResource"/>
+
+  <!-- Best practices -->
+  <rule ref="category/java/bestpractices.xml/AvoidPrintStackTrace"/>
+  <rule ref="category/java/bestpractices.xml/SystemPrintln"/>
+  <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+  <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+
+  <!-- Security -->
+  <rule ref="category/java/security.xml"/>
+</ruleset>
