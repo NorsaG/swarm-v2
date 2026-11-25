@@ -32,6 +32,7 @@ CLAUDE.md                        корневые правила; @-импорт
   commands/                      сценарии (оркестраторы)
     swarm-init.md  feature.md  mvp.md  refactor.md  run-backlog.md  qa.md  swarm-status.md
   skills/create-adr/             общий шаблон ADR
+  skills/dropapp-deploy/         /dropapp-deploy: Jenkins → image → версия в helm → kustomize → validate → wipe → apply → scale → verify
   swarm/
     PROTOCOL.md                  ★ процесс: роли, общение, отчёт, статусы, worktree, чекпоинты, QA (§10)
     PROJECT.md                   ★ профиль ДОМЕНА (глоссарий, контексты, правила, PII)
